@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Junior JS · مركز التمارين</title>
+    <style>
+        /* ---------- reset & base ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #eef3f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem 2.5rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(0, 20, 40, 0.10), 0 8px 20px rgba(0, 0, 0, 0.04);
+            transition: 0.2s;
+        }
+
+        /* ---------- header ---------- */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #e3ecf5;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2a44;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c6a92;
+            background: #e5eff8;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            margin-left: 6px;
+        }
+
+        .header .stats {
+            background: #e9f0f7;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #1f4d70;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .stats span {
+            font-weight: 700;
+            background: #1f4d70;
+            color: white;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 28px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- filter / info ---------- */
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 12px;
+        }
+
+        .info-bar .badge {
+            background: #dce8f2;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1d4b6b;
+        }
+
+        .info-bar .badge i {
+            font-style: normal;
+            background: #1d4b6b;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            line-height: 24px;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-tabs a {
+            text-decoration: none;
+            background: #f0f6fd;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f4d70;
+            transition: 0.15s;
+            border: 1px solid transparent;
+        }
+
+        .filter-tabs a:hover {
+            background: #dce8f5;
+            border-color: #b0cde0;
+        }
+
+        .filter-tabs a.active {
+            background: #1f4d70;
+            color: white;
+            border-color: #1f4d70;
+        }
+
+        /* ---------- grid ---------- */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .task-card {
+            background: #f9fcff;
+            border: 1px solid #e0eaf2;
+            border-radius: 28px;
+            padding: 1.5rem 1.4rem 1.8rem;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .task-card:hover {
+            border-color: #b2cbdf;
+            background: #fafdff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 30, 60, 0.06);
+        }
+
+        .task-card .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-card .card-header .num {
+            background: #1b4a6b;
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0 16px;
+            line-height: 28px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .task-card .card-header .topic-tag {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #dde9f5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            color: #1f4d70;
+            letter-spacing: 0.3px;
+        }
+
+        .task-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0b2a44;
+            margin: 0.2rem 0 0.3rem 0;
+        }
+
+        .task-card .desc {
+            font-size: 0.9rem;
+            color: #2e5470;
+            line-height: 1.5;
+            margin: 0.3rem 0 0.8rem 0;
+            flex: 1;
+        }
+
+        .task-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin: 0.5rem 0 1rem 0;
+            font-size: 0.75rem;
+            color: #3e6b8a;
+            border-top: 1px solid #e3edf5;
+            padding-top: 0.7rem;
+        }
+
+        .task-card .meta span {
+            background: #edf4fa;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+        }
+
+        .task-card .btn-open {
+            background: #1f4d70;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.7rem 0;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.4rem;
+            border: 1px solid #2b6188;
+            letter-spacing: 0.3px;
+        }
+
+        .task-card .btn-open:hover {
+            background: #2a5f86;
+            transform: scale(1.01);
+        }
+
+        .task-card .btn-open:active {
+            background: #123e5c;
+            transform: scale(0.97);
+        }
+
+        /* ---------- footer ---------- */
+        .footer {
+            margin-top: 2.8rem;
+            border-top: 2px solid #e3ecf5;
+            padding-top: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #245571;
+            font-size: 0.9rem;
+        }
+
+        .footer .hint {
+            background: #eef5fb;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        .footer .hint i {
+            font-style: normal;
+            background: #1f4d70;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            line-height: 24px;
+            margin-right: 6px;
+        }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 700px) {
+            .dashboard {
+                padding: 1.5rem;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+                flex-wrap: wrap;
+            }
+            .header h1 small {
+                font-size: 0.8rem;
+                padding: 0.1rem 1rem;
+            }
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header .stats {
+                font-size: 0.8rem;
+                padding: 0.3rem 1rem;
+            }
+            .info-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-tabs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- ========== HEADER ========== -->
+    <div class="header">
+        <h1>
+            📚 مركز التمارين
+            <small>Junior JS</small>
+        </h1>
+        <div class="stats">
+            🧩 <span>15</span> تمرين
+        </div>
+    </div>
+
+    <!-- ========== INFO BAR ========== -->
+    <div class="info-bar">
+        <div class="badge">
+            <i>📌</i> اختر التمرين وافتحه في نافذة منفصلة
+        </div>
+        <div class="filter-tabs">
+            <a href="#" class="active">🎯 الكل</a>
+            <a href="#">🔄 Loops</a>
+            <a href="#">⚡ أساسيات</a>
+        </div>
+    </div>
+
+    <!-- ========== GRID ========== -->
+    <div class="task-grid" id="taskGrid">
+        <!-- يتم إنشاء البطاقات بواسطة JavaScript -->
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="footer">
+        <span>🧠 كل تمرين مستقل — ركّز على المطلوب</span>
+        <span class="hint"><i>🚀</i> اضغط "فتح التمرين" للبدء</span>
+    </div>
+
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // بيانات التمارين (كل تمرين: رقم، عنوان، وصف، ملف، الوسوم)
+    // تم تعديل المسارات لتكون ملفات html منفصلة (نفترض أنها موجودة)
+    // --------------------------------------------------------------
+    const tasks = [
+        // ---- الأساسيات (بدون loops) ----
+        {
+            id: 1,
+            title: "🚚 حساب تكلفة التوصيل",
+            desc: "رسوم التوصيل بناءً على المسافة والوزن مع خصم إضافي للوزن الزائد.",
+            file: "task-01-delivery.html",
+            tags: ["variables", "if", "math", "alert"],
+            category: "أساسيات"
+        },
+        {
+            id: 2,
+            title: "👑 خصم حسب العضوية",
+            desc: "خصم متدرج حسب نوع العضوية (ذهبي، فضي، برونزي) مع خصم إضافي للمشتريات الكبيرة.",
+            file: "task-02-membership.html",
+            tags: ["if/else", "comparison", "math"],
+            category: "أساسيات"
+        },
+        {
+            id: 3,
+            title: "⚙️ معادلة فيزيائية (أولوية)",
+            desc: "حساب الطاقة الحركية والزخم باستخدام أولوية العمليات (القوى، الضرب، القسمة).",
+            file: "task-03-physics.html",
+            tags: ["math", "priority", "alert"],
+            category: "أساسيات"
+        },
+        {
+            id: 4,
+            title: "🌡️ تصنيف الطقس",
+            desc: "تصنيف درجة الحرارة إلى: بارد جداً، بارد، معتدل، حار، شديد الحرارة.",
+            file: "task-04-weather.html",
+            tags: ["if/else", "comparison"],
+            category: "أساسيات"
+        },
+        {
+            id: 5,
+            title: "🍔 طلب وجبة (switch)",
+            desc: "اختيار وجبة من القائمة باستخدام switch وعرض السعر والاسم.",
+            file: "task-05-meal.html",
+            tags: ["switch", "alert"],
+            category: "أساسيات"
+        },
+        {
+            id: 6,
+            title: "🛒 مقارنة عروض (if + priority)",
+            desc: "مقارنة عرضين تجاريين بناءً على السعر والخصم والكمية باستخدام if وأولوية العمليات.",
+            file: "task-06-offers.html",
+            tags: ["if/else", "priority", "math"],
+            category: "أساسيات"
+        },
+
+        // ---- تمارين الحلقات (loops) ----
+        {
+            id: 7,
+            title: "🧮 مجموع 1 إلى 100 (for)",
+            desc: "حساب مجموع الأرقام من 1 إلى 100 باستخدام for loop.",
+            file: "task-07-sum-for.html",
+            tags: ["for", "accumulator"],
+            category: "Loops"
+        },
+        {
+            id: 8,
+            title: "🔐 تخمين الرقم السري (while)",
+            desc: "تخمين رقم سري (7) باستخدام while loop مع prompt حتى الإجابة الصحيحة.",
+            file: "task-08-guess-while.html",
+            tags: ["while", "prompt", "comparison"],
+            category: "Loops"
+        },
+        {
+            id: 9,
+            title: "🗑️ تأكيد الحذف (do...while)",
+            desc: "طلب تأكيد من المستخدم (نعم/لا) باستخدام do...while حتى إجابة صحيحة.",
+            file: "task-09-delete-dowhile.html",
+            tags: ["do..while", "prompt"],
+            category: "Loops"
+        },
+        {
+            id: 10,
+            title: "📐 جدول الضرب (for)",
+            desc: "طباعة جدول ضرب الرقم 8 من 1 إلى 10 باستخدام for loop.",
+            file: "task-10-table-for.html",
+            tags: ["for", "string"],
+            category: "Loops"
+        },
+        {
+            id: 11,
+            title: "⏳ عد تنازلي (while)",
+            desc: "عد تنازلي من 10 إلى 1 ثم رسالة إقلاع باستخدام while loop.",
+            file: "task-11-countdown-while.html",
+            tags: ["while", "alert"],
+            category: "Loops"
+        },
+        {
+            id: 12,
+            title: "📋 قائمة طعام (do...while)",
+            desc: "قائمة طعام تفاعلية مع المستخدم حتى يختار الخروج (do...while + switch).",
+            file: "task-12-menu-dowhile.html",
+            tags: ["do..while", "switch", "prompt"],
+            category: "Loops"
+        },
+        {
+            id: 13,
+            title: "🔢 مضروب 6 (for)",
+            desc: "حساب مضروب الرقم 6 (6!) باستخدام for loop مع تراكم الضرب.",
+            file: "task-13-factorial-for.html",
+            tags: ["for", "math"],
+            category: "Loops"
+        },
+        {
+            id: 14,
+            title: "➕ جمع الزوجية (while)",
+            desc: "جمع الأرقام الزوجية من 1 إلى 50 باستخدام while loop وشرط الزوجية.",
+            file: "task-14-even-sum-while.html",
+            tags: ["while", "if", "modulo"],
+            category: "Loops"
+        },
+        {
+            id: 15,
+            title: "🔑 تسجيل الدخول (do...while)",
+            desc: "نظام دخول يتطلب اسم مستخدم (admin) وكلمة مرور (1234) مع do...while.",
+            file: "task-15-login-dowhile.html",
+            tags: ["do..while", "prompt", "comparison"],
+            category: "Loops"
+        }
+    ];
+
+    // --------------------------------------------------------------
+    // إنشاء البطاقات في الشبكة
+    // --------------------------------------------------------------
+    const grid = document.getElementById('taskGrid');
+
+    function renderTasks(filter = 'all') {
+        grid.innerHTML = '';
+        const filtered = filter === 'all' ? tasks : tasks.filter(t => t.category === filter);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#3a6b8a; padding:2rem;">لا توجد تمارين في هذا التصنيف</p>`;
+            return;
+        }
+
+        filtered.forEach(task => {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+
+            // تحضير الوسوم
+            const tagsHtml = task.tags.map(t => `<span>#${t}</span>`).join('');
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="num">#${task.id}</span>
+                    <span class="topic-tag">${task.category}</span>
+                </div>
+                <h3>${task.title}</h3>
+                <div class="desc">${task.desc}</div>
+                <div class="meta">${tagsHtml}</div>
+                <a href="${task.file}" target="_blank" class="btn-open">📂 فتح التمرين</a>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // عرض الكل عند التحميل
+    renderTasks('all');
+
+    // --------------------------------------------------------------
+    // فلتر بسيط (يغير الفئة النشطة)
+    // --------------------------------------------------------------
+    const filterLinks = document.querySelectorAll('.filter-tabs a');
+    filterLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            // إزالة active من الكل
+            filterLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            const text = this.textContent.trim();
+            if (text === '🎯 الكل') {
+                renderTasks('all');
+            } else if (text === '🔄 Loops') {
+                renderTasks('Loops');
+            } else if (text === '⚡ أساسيات') {
+                renderTasks('أساسيات');
+            } else {
+                renderTasks('all');
+            }
+        });
+    });
+
+    // تنبيه صغير للمطور: التمارين تحتاج إلى ملفات html منفصلة
+    console.log('✅ تم تحميل 15 تمرين. تأكد من وجود الملفات:');
+    tasks.forEach(t => console.log(`   ${t.file}`));
+</script>
+
+</body>
+</html>
