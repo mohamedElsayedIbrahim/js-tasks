@@ -232,12 +232,12 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغيرات: المسافة، الوزن</span><br>
-        let distance = <span class="num">12</span>;   <span class="comment">// كم</span><br>
-        let weight = <span class="num">7</span>;      <span class="comment">// كجم</span><br>
+        var distance = <span class="num">12</span>;   <span class="comment">// كم</span><br>
+        var weight = <span class="num">7</span>;      <span class="comment">// كجم</span><br>
         <span class="comment">// احسب التكلفة الكلية باستخدام العمليات الحسابية و if</span><br>
         <span class="comment">// أظهر النتيجة في alert</span>
       </div>
-      <div class="hint-box">🧠 استخدم: let, if, +, *, alert</div>
+      <div class="hint-box">🧠 استخدم: var, if, +, *, alert</div>
       <div class="no-solution">✏️ بدون حل — أنت تكتب الكود</div>
     </div>
 
@@ -257,8 +257,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغيرات: نوع العضوية (string) ، قيمة المشتريات</span><br>
-        let membership = <span class="str">"ذهبي"</span>;  <span class="comment">// أو "فضي", "برونزي", "أساسي"</span><br>
-        let purchase = <span class="num">620</span>;<br>
+        var membership = <span class="str">"ذهبي"</span>;  <span class="comment">// أو "فضي", "برونزي", "أساسي"</span><br>
+        var purchase = <span class="num">620</span>;<br>
         <span class="comment">// احسب الخصم النهائي و المبلغ المدفوع (باستخدام if / else if / else)</span><br>
         <span class="comment">// استخدم alert لإظهار النتيجة</span>
       </div>
@@ -283,8 +283,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغيرات: الكتلة و السرعة</span><br>
-        let mass = <span class="num">4.5</span>;<br>
-        let velocity = <span class="num">6</span>;<br>
+        var mass = <span class="num">4.5</span>;<br>
+        var velocity = <span class="num">6</span>;<br>
         <span class="comment">// احسب الطاقة الحركية (KE) و الزخم (p)</span><br>
         <span class="comment">// تذكر: v² = velocity * velocity  ، و ½ = 0.5</span><br>
         <span class="comment">// أظهر النتائج في alert (استخدم Math.pow أو الضرب المباشر)</span>
@@ -308,7 +308,7 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغير: درجة الحرارة</span><br>
-        let temp = <span class="num">35</span>;  <span class="comment">// درجة مئوية</span><br>
+        var temp = <span class="num">35</span>;  <span class="comment">// درجة مئوية</span><br>
         <span class="comment">// استخدم if, else if, else لتعيين وصف مناسب</span><br>
         <span class="comment">// اعرض الوصف في alert</span>
       </div>
@@ -332,7 +332,7 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغير: رقم الوجبة</span><br>
-        let mealCode = <span class="num">3</span>;<br>
+        var mealCode = <span class="num">3</span>;<br>
         <span class="comment">// استخدم switch لعرض اسم الوجبة و سعرها في alert</span><br>
         <span class="comment">// استخدم default للحالات غير الصحيحة</span>
       </div>
@@ -357,8 +357,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// متغيرات العرض A و B</span><br>
-        let priceA = <span class="num">50</span>, discountA = <span class="num">0.15</span>, qtyA = <span class="num">3</span>;<br>
-        let priceB = <span class="num">45</span>, discountB = <span class="num">0.10</span>, qtyB = <span class="num">4</span>;<br>
+        var priceA = <span class="num">50</span>, discountA = <span class="num">0.15</span>, qtyA = <span class="num">3</span>;<br>
+        var priceB = <span class="num">45</span>, discountB = <span class="num">0.10</span>, qtyB = <span class="num">4</span>;<br>
         <span class="comment">// احسب totalA و totalB (السعر بعد الخصم × الكمية)</span><br>
         <span class="comment">// استخدم if/else لتحديد العرض الأرخص و أظهر النتيجة في alert</span>
       </div>
@@ -385,11 +385,11 @@
       </div>
       <div class="code-stub">
         <span class="comment">// احسب مجموع الأرقام من 1 إلى 100</span><br>
-        let sum = <span class="num">0</span>;<br>
-        <span class="comment">// for (let i = 1; i <= 100; i++) { sum += i; }</span><br>
+        var sum = <span class="num">0</span>;<br>
+        <span class="comment">// for (var i = 1; i <= 100; i++) { sum += i; }</span><br>
         <span class="comment">// اعرض sum في alert</span>
       </div>
-      <div class="hint-box">🧠 استخدم for (let i=1; i<=100; i++) { ... }</div>
+      <div class="hint-box">🧠 استخدم for (var i=1; i<=100; i++) { ... }</div>
       <div class="no-solution">✏️ بدون حل — أنت تكتب الكود</div>
     </div>
 
@@ -408,8 +408,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// استخدم while loop مع prompt</span><br>
-        let secret = <span class="num">7</span>;<br>
-        let guess = <span class="num">0</span>; <span class="comment">// أو null</span><br>
+        var secret = <span class="num">7</span>;<br>
+        var guess = <span class="num">0</span>; <span class="comment">// أو null</span><br>
         <span class="comment">// while (guess !== secret) { ... }</span><br>
         <span class="comment">// بعد التخمين الصحيح أظهر "مبروك!" في alert</span>
       </div>
@@ -432,7 +432,7 @@
       </div>
       <div class="code-stub">
         <span class="comment">// استخدم do...while لتكرار السؤال</span><br>
-        let answer = <span class="str">""</span>;<br>
+        var answer = <span class="str">""</span>;<br>
         <span class="comment">// do { answer = prompt("هل أنت متأكد؟ (نعم/لا)"); } while (...);</span><br>
         <span class="comment">// بعد الخروج، أظهر النتيجة في alert</span>
       </div>
@@ -455,9 +455,9 @@
       </div>
       <div class="code-stub">
         <span class="comment">// جدول ضرب الرقم 8</span><br>
-        let num = <span class="num">8</span>;<br>
-        let output = <span class="str">""</span>;<br>
-        <span class="comment">// for (let i=1; i<=10; i++) { output += ... }</span><br>
+        var num = <span class="num">8</span>;<br>
+        var output = <span class="str">""</span>;<br>
+        <span class="comment">// for (var i=1; i<=10; i++) { output += ... }</span><br>
         <span class="comment">// اعرض output في alert</span>
       </div>
       <div class="hint-box">🧠 استخدم for, string concatenation, alert</div>
@@ -479,7 +479,7 @@
       </div>
       <div class="code-stub">
         <span class="comment">// عد تنازلي من 10 إلى 1</span><br>
-        let count = <span class="num">10</span>;<br>
+        var count = <span class="num">10</span>;<br>
         <span class="comment">// while (count >= 1) { ... count--; }</span><br>
         <span class="comment">// أظهر النتيجة في alert</span>
       </div>
@@ -502,7 +502,7 @@
       </div>
       <div class="code-stub">
         <span class="comment">// استخدم do...while لعرض القائمة</span><br>
-        let choice = <span class="num">0</span>;<br>
+        var choice = <span class="num">0</span>;<br>
         <span class="comment">// do { choice = prompt("القائمة: 1-بيتزا, 2-برجر, 3-سلطة, 4-مشروب, 5-خروج"); ... } while (choice !== "5");</span><br>
         <span class="comment">// استخدم switch أو if لتحديد الوجبة</span>
       </div>
@@ -525,9 +525,9 @@
       </div>
       <div class="code-stub">
         <span class="comment">// احسب مضروب 6</span><br>
-        let n = <span class="num">6</span>;<br>
-        let factorial = <span class="num">1</span>;<br>
-        <span class="comment">// for (let i = 1; i <= n; i++) { factorial *= i; }</span><br>
+        var n = <span class="num">6</span>;<br>
+        var factorial = <span class="num">1</span>;<br>
+        <span class="comment">// for (var i = 1; i <= n; i++) { factorial *= i; }</span><br>
         <span class="comment">// اعرض النتيجة في alert</span>
       </div>
       <div class="hint-box">🧠 استخدم for, الضرب التراكمي (*=)</div>
@@ -549,8 +549,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// مجموع الأرقام الزوجية من 1 إلى 50</span><br>
-        let i = <span class="num">1</span>;<br>
-        let sumEven = <span class="num">0</span>;<br>
+        var i = <span class="num">1</span>;<br>
+        var sumEven = <span class="num">0</span>;<br>
         <span class="comment">// while (i <= 50) { if (i % 2 === 0) sumEven += i; i++; }</span><br>
         <span class="comment">// اعرض النتيجة في alert</span>
       </div>
@@ -573,8 +573,8 @@
       </div>
       <div class="code-stub">
         <span class="comment">// نظام تسجيل الدخول</span><br>
-        let username = <span class="str">""</span>;<br>
-        let password = <span class="str">""</span>;<br>
+        var username = <span class="str">""</span>;<br>
+        var password = <span class="str">""</span>;<br>
         <span class="comment">// do { username = prompt("اسم المستخدم:"); password = prompt("كلمة المرور:"); } while (...);</span><br>
         <span class="comment">// أظهر رسالة نجاح أو فشل في alert</span>
       </div>
