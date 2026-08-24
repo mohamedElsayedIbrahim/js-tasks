@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧠 تمارين الخوارزميات · Algorithms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #eef3f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .dashboard {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem 2.5rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(0,20,40,0.10);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #e3ecf5;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2a44;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c6a92;
+            background: #e5eff8;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+        }
+        .header .stats {
+            background: #e9f0f7;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #1f4d70;
+            font-size: 0.95rem;
+        }
+        .header .stats span {
+            font-weight: 700;
+            background: #1f4d70;
+            color: white;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 28px;
+            font-size: 0.9rem;
+        }
+
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 12px;
+        }
+        .info-bar .badge {
+            background: #dce8f2;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1d4b6b;
+        }
+        .info-bar .badge i {
+            font-style: normal;
+            background: #1d4b6b;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            line-height: 24px;
+            margin-left: 6px;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-tabs a {
+            text-decoration: none;
+            background: #f0f6fd;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f4d70;
+            transition: 0.15s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .filter-tabs a:hover {
+            background: #dce8f5;
+            border-color: #b0cde0;
+        }
+        .filter-tabs a.active {
+            background: #1f4d70;
+            color: white;
+            border-color: #1f4d70;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.6rem;
+            margin-top: 0.8rem;
+        }
+        .task-card {
+            background: #f9fcff;
+            border: 1px solid #e0eaf2;
+            border-radius: 28px;
+            padding: 1.5rem 1.4rem 1.8rem;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .task-card:hover {
+            border-color: #b2cbdf;
+            background: #fafdff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,30,60,0.06);
+        }
+        .task-card .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .task-card .card-header .num {
+            background: #1b4a6b;
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0 16px;
+            line-height: 28px;
+            border-radius: 40px;
+        }
+        .task-card .card-header .topic-tag {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #dde9f5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            color: #1f4d70;
+        }
+        .task-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0b2a44;
+            margin: 0.2rem 0 0.3rem;
+        }
+        .task-card .desc {
+            font-size: 0.9rem;
+            color: #2e5470;
+            line-height: 1.5;
+            margin: 0.3rem 0 0.8rem;
+            flex: 1;
+        }
+        .task-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin: 0.5rem 0 1rem;
+            font-size: 0.75rem;
+            color: #3e6b8a;
+            border-top: 1px solid #e3edf5;
+            padding-top: 0.7rem;
+        }
+        .task-card .meta span {
+            background: #edf4fa;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+        }
+        .no-solution-badge {
+            background: #f2eefb;
+            border-radius: 30px;
+            padding: 0.15rem 0.9rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #5a3d7a;
+            border: 1px solid #cdc1e0;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .hint-box {
+            background: #e4edf6;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1b4e70;
+            margin: 0.3rem 0 0.2rem;
+        }
+        .code-placeholder {
+            background: #0f1f2d;
+            color: #dcebf5;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.75rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-right: 4px solid #4d90b9;
+            margin: 0.6rem 0 0.8rem;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+            text-align: left;
+            direction: ltr;
+        }
+        .code-placeholder .comment {
+            color: #7da5c5;
+        }
+        .code-placeholder .kw {
+            color: #f5c542;
+        }
+        .code-placeholder .func {
+            color: #89d0f0;
+        }
+        .code-placeholder .str {
+            color: #b7d9a0;
+        }
+        .code-placeholder .num {
+            color: #f0a58c;
+        }
+
+        .footer {
+            margin-top: 2.8rem;
+            border-top: 2px solid #e3ecf5;
+            padding-top: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #245571;
+            font-size: 0.9rem;
+        }
+        .footer .hint {
+            background: #eef5fb;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+        .footer .hint i {
+            font-style: normal;
+            background: #1f4d70;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            margin-left: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard { padding: 1.5rem; }
+            .header h1 { font-size: 1.6rem; flex-wrap: wrap; }
+            .header h1 small { font-size: 0.8rem; padding: 0.1rem 1rem; }
+            .task-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header .stats { font-size: 0.8rem; padding: 0.3rem 1rem; }
+            .info-bar { flex-direction: column; align-items: stretch; }
+            .filter-tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>
+            🧠 تمارين الخوارزميات
+            <small>Algorithms</small>
+        </h1>
+        <div class="stats">🧩 <span>١٤</span> تمرين</div>
+    </div>
+
+    <div class="info-bar">
+        <div class="badge"><i>⚡</i> خوارزميات أساسية · بدون حلول</div>
+        <div class="filter-tabs">
+            <a class="active" data-filter="all">🎯 الكل</a>
+            <a data-filter="search">🔍 بحث</a>
+            <a data-filter="sort">📊 ترتيب</a>
+            <a data-filter="math">🧮 رياضية</a>
+            <a data-filter="string">📝 نصوص</a>
+        </div>
+    </div>
+
+    <div class="task-grid" id="taskGrid"></div>
+
+    <div class="footer">
+        <span>🧠 فكر في الخوارزمية ثم اكتب الكود بنفسك</span>
+        <span class="hint"><i>📌</i> اكتب الكود في Console (F12) أو في محرر خارجي</span>
+    </div>
+
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // بيانات التمارين (14 تمرين خوارزميات)
+    // بدون حلول - بدون أزرار فتح
+    // --------------------------------------------------------------
+    const tasks = [
+        // ---------- خوارزميات البحث ----------
+        {
+            id: 1,
+            title: "🔍 البحث الخطي (Linear Search)",
+            desc: "أنشئ مصفوفة أرقام [5, 12, 8, 3, 9, 15]. اكتب دالة للبحث عن الرقم 9 باستخدام البحث الخطي (التسلسلي). أعد موقعه في المصفوفة أو -1 إذا لم يوجد.",
+            tags: ["search", "linear", "algorithm"],
+            category: "search",
+            hint: "استخدم for loop وقارن كل عنصر بالرقم المطلوب",
+            example: "الرقم 9 موجود في الموقع 4"
+        },
+        {
+            id: 2,
+            title: "🔍 البحث عن أكبر قيمة (Max)",
+            desc: "أنشئ مصفوفة أرقام [23, 45, 12, 67, 34, 89]. اكتب خوارزمية لإيجاد أكبر قيمة في المصفوفة بدون استخدام Math.max()",
+            tags: ["search", "max", "algorithm"],
+            category: "search",
+            hint: "استخدم متغير لتخزين أكبر قيمة وقارن مع كل عنصر",
+            example: "أكبر قيمة هي 89"
+        },
+        {
+            id: 3,
+            title: "🔍 البحث عن أصغر قيمة (Min)",
+            desc: "أنشئ مصفوفة أرقام [56, 23, 78, 12, 45, 34]. اكتب خوارزمية لإيجاد أصغر قيمة في المصفوفة بدون استخدام Math.min()",
+            tags: ["search", "min", "algorithm"],
+            category: "search",
+            hint: "استخدم متغير لتخزين أصغر قيمة وقارن مع كل عنصر",
+            example: "أصغر قيمة هي 12"
+        },
+
+        // ---------- خوارزميات الترتيب ----------
+        {
+            id: 4,
+            title: "📊 ترتيب الفقاعات (Bubble Sort)",
+            desc: "أنشئ مصفوفة أرقام [64, 34, 25, 12, 22, 11, 90]. اكتب خوارزمية ترتيب فقاعات لترتيب المصفوفة تصاعديًا.",
+            tags: ["sort", "bubble", "algorithm"],
+            category: "sort",
+            hint: "استخدم حلقتين for متداخلتين، قارن العناصر المجاورة وبدّلها إذا لزم الأمر",
+            example: "[11, 12, 22, 25, 34, 64, 90]"
+        },
+        {
+            id: 5,
+            title: "📊 ترتيب بالإدراج (Insertion Sort)",
+            desc: "أنشئ مصفوفة أرقام [12, 11, 13, 5, 6]. اكتب خوارزمية ترتيب بالإدراج لترتيب المصفوفة تصاعديًا.",
+            tags: ["sort", "insertion", "algorithm"],
+            category: "sort",
+            hint: "قم بإدراج كل عنصر في مكانه الصحيح في الجزء المرتب من المصفوفة",
+            example: "[5, 6, 11, 12, 13]"
+        },
+        {
+            id: 6,
+            title: "📊 ترتيب اختيار (Selection Sort)",
+            desc: "أنشئ مصفوفة أرقام [64, 25, 12, 22, 11]. اكتب خوارزمية ترتيب اختيار لترتيب المصفوفة تصاعديًا.",
+            tags: ["sort", "selection", "algorithm"],
+            category: "sort",
+            hint: "ابحث عن أصغر عنصر في كل خطوة وضعه في مكانه الصحيح",
+            example: "[11, 12, 22, 25, 64]"
+        },
+
+        // ---------- خوارزميات رياضية ----------
+        {
+            id: 7,
+            title: "🧮 مضروب العدد (Factorial)",
+            desc: "اكتب دالة تحسب مضروب عدد معين (n!) باستخدام التكرار (loop). مثال: 5! = 5 × 4 × 3 × 2 × 1 = 120",
+            tags: ["math", "factorial", "algorithm"],
+            category: "math",
+            hint: "استخدم for loop مع متغير تراكمي يبدأ من 1",
+            example: "factorial(5) = 120"
+        },
+        {
+            id: 8,
+            title: "🧮 متتالية فيبوناتشي (Fibonacci)",
+            desc: "اكتب خوارزمية لطباعة أول 10 أرقام من متتالية فيبوناتشي (0, 1, 1, 2, 3, 5, 8, 13, 21, 34).",
+            tags: ["math", "fibonacci", "algorithm"],
+            category: "math",
+            hint: "استخدم حلقة مع متغيرين لتخزين الرقمين السابقين",
+            example: "0, 1, 1, 2, 3, 5, 8, 13, 21, 34"
+        },
+        {
+            id: 9,
+            title: "🧮 التحقق من العدد الأولي (Prime Number)",
+            desc: "اكتب دالة تتحقق مما إذا كان الرقم المدخل عددًا أوليًا أم لا. مثال: 7 عدد أولي، 8 ليس أوليًا.",
+            tags: ["math", "prime", "algorithm"],
+            category: "math",
+            hint: "تحقق من القسمة على الأعداد من 2 إلى جذر الرقم",
+            example: "isPrime(7) = true, isPrime(8) = false"
+        },
+        {
+            id: 10,
+            title: "🧮 القاسم المشترك الأكبر (GCD)",
+            desc: "اكتب خوارزمية لإيجاد القاسم المشترك الأكبر لعددين باستخدام الخوارزمية الإقليدية. مثال: gcd(48, 18) = 6",
+            tags: ["math", "gcd", "algorithm"],
+            category: "math",
+            hint: "استخدم while loop مع عملية modulus",
+            example: "gcd(48, 18) = 6"
+        },
+
+        // ---------- خوارزميات النصوص ----------
+        {
+            id: 11,
+            title: "📝 عكس النص (Reverse String)",
+            desc: "اكتب دالة تعكس نصًا معينًا. مثال: 'مرحبا' → 'ابحرم'",
+            tags: ["string", "reverse", "algorithm"],
+            category: "string",
+            hint: "استخدم for loop من النهاية إلى البداية",
+            example: "reverse('مرحبا') = 'ابحرم'"
+        },
+        {
+            id: 12,
+            title: "📝 التحقق من المتناظر (Palindrome)",
+            desc: "اكتب دالة تتحقق مما إذا كانت الكلمة متناظرة (تقرأ بنفس الطريقة من اليمين واليسار). مثال: 'رادار' متناظرة.",
+            tags: ["string", "palindrome", "algorithm"],
+            category: "string",
+            hint: "قارن النص مع النص المعكوس",
+            example: "isPalindrome('رادار') = true, isPalindrome('مرحبا') = false"
+        },
+        {
+            id: 13,
+            title: "📝 حساب عدد الكلمات (Word Count)",
+            desc: "اكتب دالة تحسب عدد الكلمات في جملة معينة. مثال: 'مرحبا بك في عالم البرمجة' → 6 كلمات.",
+            tags: ["string", "wordcount", "algorithm"],
+            category: "string",
+            hint: "استخدم split(' ') أو استخدم حلقة لحساب المسافات",
+            example: "countWords('مرحبا بك في عالم البرمجة') = 6"
+        },
+        {
+            id: 14,
+            title: "📝 استخراج الحروف المكررة (Duplicate Characters)",
+            desc: "اكتب دالة تستخرج الحروف المكررة في نص معين. مثال: 'برمجة برمجة' → الحروف المكررة: ب، ر، م، ج، ة",
+            tags: ["string", "duplicates", "algorithm"],
+            category: "string",
+            hint: "استخدم مصفوفة أو كائن لتتبع الحروف التي ظهرت",
+            example: "findDuplicates('برمجة برمجة') = ['ب', 'ر', 'م', 'ج', 'ة']"
+        }
+    ];
+
+    // --------------------------------------------------------------
+    // عرض البطاقات
+    // --------------------------------------------------------------
+    const grid = document.getElementById('taskGrid');
+
+    function renderTasks(filter = 'all') {
+        grid.innerHTML = '';
+        const filtered = filter === 'all' ? tasks : tasks.filter(t => t.category === filter);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#3a6b8a; padding:2rem;">لا توجد تمارين في هذا التصنيف</p>`;
+            return;
+        }
+
+        filtered.forEach(task => {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+
+            const tagsHtml = task.tags.map(t => `<span>#${t}</span>`).join('');
+
+            // بناء كود توضيحي (placeholder)
+            const codeExample = `// اكتب الخوارزمية المطلوبة\n// ${task.desc.split('.')[0]}\n// تلميح: ${task.hint}`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="num">#${task.id}</span>
+                    <span class="topic-tag">${task.category}</span>
+                </div>
+                <h3>${task.title}</h3>
+                <div class="desc">${task.desc}</div>
+                <div class="code-placeholder">
+                    <span class="comment">${codeExample}</span>
+                </div>
+                <div class="meta">
+                    ${tagsHtml}
+                    <span class="no-solution-badge">✏️ بدون حل</span>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:0.2rem; flex-wrap:wrap;">
+                    <span class="hint-box">💡 ${task.hint}</span>
+                </div>
+                ${task.example ? `<div style="margin-top:0.5rem; font-size:0.75rem; color:#1b4e70; background:#e8f0f8; padding:0.3rem 0.8rem; border-radius:30px; text-align:center;">📌 مثال: ${task.example}</div>` : ''}
+                <div style="margin-top:0.8rem; font-size:0.75rem; color:#3e6b8a; background:#edf4fa; padding:0.3rem 0.8rem; border-radius:30px; text-align:center;">
+                    📝 اكتب الخوارزمية في Console (F12) أو في ملف منفصل
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    renderTasks('all');
+
+    // --------------------------------------------------------------
+    // الفلتر
+    // --------------------------------------------------------------
+    const filterLinks = document.querySelectorAll('.filter-tabs a');
+    filterLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            filterLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            renderTasks(filter);
+        });
+    });
+
+    console.log('✅ ١٤ تمرين خوارزميات (بدون حلول)');
+    console.log('📝 الخوارزميات المشمولة: بحث خطي، ترتيب فقاعات، ترتيب إدراج، ترتيب اختيار، مضروب، فيبوناتشي، أعداد أولية، GCD، عكس نصوص، متناظر، وغيرها');
+</script>
+
+</body>
+</html>
