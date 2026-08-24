@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧩 تمارين المصفوفات · Array Methods</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #eef3f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .dashboard {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem 2.5rem 2.8rem;
+            box-shadow: 0 30px 60px rgba(0,20,40,0.10);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #e3ecf5;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2a44;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c6a92;
+            background: #e5eff8;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+        }
+        .header .stats {
+            background: #e9f0f7;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #1f4d70;
+            font-size: 0.95rem;
+        }
+        .header .stats span {
+            font-weight: 700;
+            background: #1f4d70;
+            color: white;
+            padding: 0 14px;
+            border-radius: 30px;
+            line-height: 28px;
+            font-size: 0.9rem;
+        }
+
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 12px;
+        }
+        .info-bar .badge {
+            background: #dce8f2;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1d4b6b;
+        }
+        .info-bar .badge i {
+            font-style: normal;
+            background: #1d4b6b;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            line-height: 24px;
+            margin-left: 6px;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-tabs a {
+            text-decoration: none;
+            background: #f0f6fd;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f4d70;
+            transition: 0.15s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .filter-tabs a:hover {
+            background: #dce8f5;
+            border-color: #b0cde0;
+        }
+        .filter-tabs a.active {
+            background: #1f4d70;
+            color: white;
+            border-color: #1f4d70;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.6rem;
+            margin-top: 0.8rem;
+        }
+        .task-card {
+            background: #f9fcff;
+            border: 1px solid #e0eaf2;
+            border-radius: 28px;
+            padding: 1.5rem 1.4rem 1.8rem;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .task-card:hover {
+            border-color: #b2cbdf;
+            background: #fafdff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,30,60,0.06);
+        }
+        .task-card .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .task-card .card-header .num {
+            background: #1b4a6b;
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0 16px;
+            line-height: 28px;
+            border-radius: 40px;
+        }
+        .task-card .card-header .topic-tag {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #dde9f5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            color: #1f4d70;
+        }
+        .task-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0b2a44;
+            margin: 0.2rem 0 0.3rem;
+        }
+        .task-card .desc {
+            font-size: 0.9rem;
+            color: #2e5470;
+            line-height: 1.5;
+            margin: 0.3rem 0 0.8rem;
+            flex: 1;
+        }
+        .task-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin: 0.5rem 0 1rem;
+            font-size: 0.75rem;
+            color: #3e6b8a;
+            border-top: 1px solid #e3edf5;
+            padding-top: 0.7rem;
+        }
+        .task-card .meta span {
+            background: #edf4fa;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+        }
+        .no-solution-badge {
+            background: #f2eefb;
+            border-radius: 30px;
+            padding: 0.15rem 0.9rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #5a3d7a;
+            border: 1px solid #cdc1e0;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .hint-box {
+            background: #e4edf6;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1b4e70;
+            margin: 0.3rem 0 0.2rem;
+        }
+        .code-placeholder {
+            background: #0f1f2d;
+            color: #dcebf5;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.75rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-right: 4px solid #4d90b9;
+            margin: 0.6rem 0 0.8rem;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+            text-align: left;
+            direction: ltr;
+        }
+        .code-placeholder .comment {
+            color: #7da5c5;
+        }
+        .code-placeholder .kw {
+            color: #f5c542;
+        }
+        .code-placeholder .func {
+            color: #89d0f0;
+        }
+        .code-placeholder .str {
+            color: #b7d9a0;
+        }
+        .code-placeholder .num {
+            color: #f0a58c;
+        }
+
+        .footer {
+            margin-top: 2.8rem;
+            border-top: 2px solid #e3ecf5;
+            padding-top: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #245571;
+            font-size: 0.9rem;
+        }
+        .footer .hint {
+            background: #eef5fb;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+        .footer .hint i {
+            font-style: normal;
+            background: #1f4d70;
+            color: white;
+            padding: 0 12px;
+            border-radius: 30px;
+            margin-left: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard { padding: 1.5rem; }
+            .header h1 { font-size: 1.6rem; flex-wrap: wrap; }
+            .header h1 small { font-size: 0.8rem; padding: 0.1rem 1rem; }
+            .task-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header .stats { font-size: 0.8rem; padding: 0.3rem 1rem; }
+            .info-bar { flex-direction: column; align-items: stretch; }
+            .filter-tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>
+            🧩 تمارين المصفوفات
+            <small>Array Methods</small>
+        </h1>
+        <div class="stats">🧩 <span>١٦</span> تمرين</div>
+    </div>
+
+    <div class="info-bar">
+        <div class="badge"><i>📚</i> جميع دوال المصفوفات · بدون حلول</div>
+        <div class="filter-tabs">
+            <a class="active" data-filter="all">🎯 الكل</a>
+            <a data-filter="add">➕ إضافة</a>
+            <a data-filter="remove">➖ حذف</a>
+            <a data-filter="search">🔍 بحث</a>
+            <a data-filter="order">🔄 ترتيب</a>
+        </div>
+    </div>
+
+    <div class="task-grid" id="taskGrid"></div>
+
+    <div class="footer">
+        <span>🧠 ركّز على فهم كل دالة واستخدامها بشكل صحيح</span>
+        <span class="hint"><i>📌</i> اكتب الكود في Console (F12) أو في محرر خارجي</span>
+    </div>
+
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // بيانات التمارين (16 تمرين تغطي جميع دوال المصفوفات المطلوبة)
+    // بدون حلول - بدون أزرار فتح
+    // --------------------------------------------------------------
+    const tasks = [
+        // ---------- إضافة (push, unshift) ----------
+        {
+            id: 1,
+            title: "➕ إضافة عنصر إلى النهاية (push)",
+            desc: "أنشئ مصفوفة أسماء ['أحمد', 'محمد', 'سارة']، ثم أضف اسم 'فاطمة' إلى نهاية المصفوفة باستخدام push()، واطبع المصفوفة بعد الإضافة.",
+            tags: ["push", "add"],
+            category: "add",
+            example: "['أحمد', 'محمد', 'سارة'] → ['أحمد', 'محمد', 'سارة', 'فاطمة']"
+        },
+        {
+            id: 2,
+            title: "➕ إضافة عنصر إلى البداية (unshift)",
+            desc: "أنشئ مصفوفة أرقام [10, 20, 30]، ثم أضف الرقم 5 إلى بداية المصفوفة باستخدام unshift()، واطبع المصفوفة بعد الإضافة.",
+            tags: ["unshift", "add"],
+            category: "add",
+            example: "[10, 20, 30] → [5, 10, 20, 30]"
+        },
+        {
+            id: 3,
+            title: "➕ إضافة عناصر متعددة (push + unshift)",
+            desc: "أنشئ مصفوفة ['تفاح', 'موز']. أضف 'برتقال' إلى النهاية باستخدام push، و'عنب' إلى البداية باستخدام unshift. اطبع المصفوفة النهائية.",
+            tags: ["push", "unshift", "add"],
+            category: "add",
+            example: "['تفاح', 'موز'] → ['عنب', 'تفاح', 'موز', 'برتقال']"
+        },
+
+        // ---------- حذف (pop, shift) ----------
+        {
+            id: 4,
+            title: "➖ حذف العنصر الأخير (pop)",
+            desc: "أنشئ مصفوفة ['أحمر', 'أزرق', 'أخضر']. استخدم pop() لحذف العنصر الأخير، واطبع العنصر المحذوف والمصفوفة الجديدة.",
+            tags: ["pop", "remove"],
+            category: "remove",
+            example: "['أحمر', 'أزرق', 'أخضر'] → removed = 'أخضر' → ['أحمر', 'أزرق']"
+        },
+        {
+            id: 5,
+            title: "➖ حذف العنصر الأول (shift)",
+            desc: "أنشئ مصفوفة [100, 200, 300]. استخدم shift() لحذف العنصر الأول، واطبع العنصر المحذوف والمصفوفة الجديدة.",
+            tags: ["shift", "remove"],
+            category: "remove",
+            example: "[100, 200, 300] → removed = 100 → [200, 300]"
+        },
+        {
+            id: 6,
+            title: "➖ حذف عناصر متعددة (pop + shift)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'ج', 'د']. احذف العنصر الأخير باستخدام pop، والعنصر الأول باستخدام shift. اطبع المصفوفة النهائية.",
+            tags: ["pop", "shift", "remove"],
+            category: "remove",
+            example: "['أ', 'ب', 'ج', 'د'] → ['ب', 'ج']"
+        },
+
+        // ---------- بحث (indexOf, lastIndexOf, includes) ----------
+        {
+            id: 7,
+            title: "🔍 البحث عن عنصر (indexOf)",
+            desc: "أنشئ مصفوفة ['تفاح', 'موز', 'برتقال', 'موز']. استخدم indexOf() للبحث عن 'موز'، واطبع موقعه الأول.",
+            tags: ["indexOf", "search"],
+            category: "search",
+            example: "الناتج: 1 (لأن أول 'موز' في الموقع 1)"
+        },
+        {
+            id: 8,
+            title: "🔍 البحث عن عنصر من النهاية (lastIndexOf)",
+            desc: "أنشئ مصفوفة ['تفاح', 'موز', 'برتقال', 'موز']. استخدم lastIndexOf() للبحث عن 'موز'، واطبع موقعه الأخير.",
+            tags: ["lastIndexOf", "search"],
+            category: "search",
+            example: "الناتج: 3 (لأن آخر 'موز' في الموقع 3)"
+        },
+        {
+            id: 9,
+            title: "🔍 التحقق من وجود عنصر (includes)",
+            desc: "أنشئ مصفوفة أرقام [5, 10, 15, 20]. تحقق مما إذا كان الرقم 10 موجودًا باستخدام includes()، واطبع النتيجة (true/false).",
+            tags: ["includes", "search"],
+            category: "search",
+            example: "الناتج: true"
+        },
+        {
+            id: 10,
+            title: "🔍 بحث متقدم (indexOf + lastIndexOf)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'ج', 'أ', 'د', 'أ']. استخدم indexOf و lastIndexOf للبحث عن 'أ'، واطبع الموقع الأول والأخير.",
+            tags: ["indexOf", "lastIndexOf", "search"],
+            category: "search",
+            example: "الأول: 0, الأخير: 5"
+        },
+
+        // ---------- تقطيع (slice, splice) ----------
+        {
+            id: 11,
+            title: "✂️ استخراج جزء من المصفوفة (slice)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'ج', 'د', 'ه']. استخدم slice(1, 4) لاستخراج العناصر من الموقع 1 إلى 3 (قبل 4)، واطبع المصفوفة الجديدة.",
+            tags: ["slice", "slicing"],
+            category: "search",
+            example: "['أ', 'ب', 'ج', 'د', 'ه'] → ['ب', 'ج', 'د']"
+        },
+        {
+            id: 12,
+            title: "✂️ استخراج جزء من المصفوفة (slice بدون نهاية)",
+            desc: "أنشئ مصفوفة [10, 20, 30, 40, 50]. استخدم slice(2) لاستخراج العناصر من الموقع 2 إلى النهاية، واطبع المصفوفة الجديدة.",
+            tags: ["slice", "slicing"],
+            category: "search",
+            example: "[10, 20, 30, 40, 50] → [30, 40, 50]"
+        },
+        {
+            id: 13,
+            title: "🔧 إضافة/حذف عناصر (splice)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'ج', 'د']. استخدم splice(1, 2) لحذف عنصرين بدءًا من الموقع 1، واطبع المصفوفة الجديدة والعناصر المحذوفة.",
+            tags: ["splice", "remove"],
+            category: "remove",
+            example: "['أ', 'ب', 'ج', 'د'] → removed = ['ب', 'ج'] → ['أ', 'د']"
+        },
+        {
+            id: 14,
+            title: "🔧 إضافة عناصر باستخدام (splice)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'د']. استخدم splice(2, 0, 'ج') لإضافة 'ج' في الموقع 2 بدون حذف، واطبع المصفوفة الجديدة.",
+            tags: ["splice", "add"],
+            category: "add",
+            example: "['أ', 'ب', 'د'] → ['أ', 'ب', 'ج', 'د']"
+        },
+
+        // ---------- ترتيب (sort, reverse) ----------
+        {
+            id: 15,
+            title: "🔄 ترتيب المصفوفة (sort)",
+            desc: "أنشئ مصفوفة أرقام [30, 10, 40, 20, 50]. استخدم sort() لترتيبها تصاعديًا، واطبع المصفوفة بعد الترتيب.",
+            tags: ["sort", "order"],
+            category: "order",
+            example: "[30, 10, 40, 20, 50] → [10, 20, 30, 40, 50]"
+        },
+        {
+            id: 16,
+            title: "🔄 عكس ترتيب المصفوفة (reverse)",
+            desc: "أنشئ مصفوفة ['أ', 'ب', 'ج', 'د']. استخدم reverse() لعكس ترتيب العناصر، واطبع المصفوفة الجديدة.",
+            tags: ["reverse", "order"],
+            category: "order",
+            example: "['أ', 'ب', 'ج', 'د'] → ['د', 'ج', 'ب', 'أ']"
+        }
+    ];
+
+    // --------------------------------------------------------------
+    // عرض البطاقات
+    // --------------------------------------------------------------
+    const grid = document.getElementById('taskGrid');
+
+    function renderTasks(filter = 'all') {
+        grid.innerHTML = '';
+        const filtered = filter === 'all' ? tasks : tasks.filter(t => t.category === filter);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#3a6b8a; padding:2rem;">لا توجد تمارين في هذا التصنيف</p>`;
+            return;
+        }
+
+        filtered.forEach(task => {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+
+            const tagsHtml = task.tags.map(t => `<span>#${t}</span>`).join('');
+
+            // بناء كود توضيحي (placeholder)
+            const codeExample = `// اكتب الحل هنا باستخدام ${task.tags[0]}\n// ${task.desc.split('.')[0]}\n// تلميح: ${task.hint}`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="num">#${task.id}</span>
+                    <span class="topic-tag">${task.category}</span>
+                </div>
+                <h3>${task.title}</h3>
+                <div class="desc">${task.desc}</div>
+                <div class="code-placeholder">
+                    <span class="comment">${codeExample}</span>
+                </div>
+                <div class="meta">
+                    ${tagsHtml}
+                    <span class="no-solution-badge">✏️ بدون حل</span>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:0.2rem; flex-wrap:wrap;">
+                    <span class="hint-box">💡 ${task.hint}</span>
+                </div>
+                ${task.example ? `<div style="margin-top:0.5rem; font-size:0.75rem; color:#1b4e70; background:#e8f0f8; padding:0.3rem 0.8rem; border-radius:30px; text-align:center;">📌 مثال: ${task.example}</div>` : ''}
+                <div style="margin-top:0.8rem; font-size:0.75rem; color:#3e6b8a; background:#edf4fa; padding:0.3rem 0.8rem; border-radius:30px; text-align:center;">
+                    📝 اكتب الكود في Console (F12) أو في ملف منفصل
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    renderTasks('all');
+
+    // --------------------------------------------------------------
+    // الفلتر
+    // --------------------------------------------------------------
+    const filterLinks = document.querySelectorAll('.filter-tabs a');
+    filterLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            filterLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            renderTasks(filter);
+        });
+    });
+
+    console.log('✅ ١٦ تمرين على دوال المصفوفات (بدون حلول)');
+    console.log('📝 الدوال المشمولة: push, unshift, pop, shift, slice, splice, indexOf, lastIndexOf, includes, sort, reverse');
+</script>
+
+</body>
+</html>
